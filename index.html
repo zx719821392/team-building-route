@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 团建路线决策工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 杂志风温暖配色 */
+    --bg: #F7F4EF;
+    --surface: #FFFFFF;
+    --surface-raised: #FDFCFA;
+    --border: #E8E2D9;
+    --border-light: #F0EBE3;
+    --text: #1C1917;
+    --text-secondary: #78716C;
+    --text-muted: #A8A29E;
+    --accent: #C2622D;
+    --accent-light: #F5E6DE;
+    --accent-dark: #9A4A22;
+    --green: #4A7C59;
+    --green-light: #E8F0EA;
+    --gold: #B8860B;
+    --gold-light: #FDF5E6;
+    --danger: #C0392B;
+    --danger-light: #FDECEA;
+    --info: #3B6E8C;
+    --info-light: #E6F0F5;
+    --shadow-sm: 0 1px 3px rgba(28,25,23,0.06);
+    --shadow: 0 2px 8px rgba(28,25,23,0.08);
+    --shadow-md: 0 6px 20px rgba(28,25,23,0.10);
+    --shadow-lg: 0 16px 48px rgba(28,25,23,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .header-brand h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .header-brand p {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .header-badge {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(194,98,45,0.15);
+  }
+
+  /* ── Hero / Search ── */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    letter-spacing: 0.3px;
+  }
+  .hero h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .hero h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 36px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Search */
+  .search-section {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+  .search-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 6px 6px 6px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(194,98,45,0.08), var(--shadow);
+  }
+  .search-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--text);
+    background: transparent;
+    padding: 12px 0;
+    font-family: inherit;
+  }
+  .search-box input::placeholder {
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .search-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+    font-family: inherit;
+  }
+  .search-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+  }
+  .search-btn:active {
+    transform: translateY(0);
+  }
+  .search-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  /* ── Main ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── Section Header ── */
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+  .section-count {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-light);
+    margin-top: 6px;
+  }
+
+  /* ── Finalists ── */
+  .finalists {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .finalist-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    padding: 28px 24px 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .finalist-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition: opacity 0.2s;
+    opacity: 0;
+  }
+  .finalist-card:nth-child(1)::before { background: linear-gradient(90deg, #C2622D, #E8A070); }
+  .finalist-card:nth-child(2)::before { background: linear-gradient(90deg, #4A7C59, #8FCF9F); }
+  .finalist-card:nth-child(3)::before { background: linear-gradient(90deg, #B8860B, #F0D080); }
+  .finalist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .finalist-card:hover::before { opacity: 1; }
+  .finalist-card .rank-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+  }
+  .finalist-card:nth-child(1) .rank-badge { background: var(--accent); }
+  .finalist-card:nth-child(2) .rank-badge { background: var(--green); }
+  .finalist-card:nth-child(3) .rank-badge { background: var(--gold); }
+  .finalist-icon { font-size: 40px; margin-bottom: 14px; line-height: 1; }
+  .finalist-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+  .finalist-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+  .finalist-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .finalist-tag {
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .finalist-price {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .finalist-price strong {
+    font-size: 18px;
+    color: var(--danger);
+    font-weight: 700;
+  }
+
+  /* ── AI Result ── */
+  #ai-result { display: none; margin-bottom: 48px; }
+  #ai-result.show { display: block; }
+  .ai-result-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .ai-result-header {
+    background: linear-gradient(135deg, #FDFCFA 0%, #F9F3ED 100%);
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .ai-result-list {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ai-result-item {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .ai-result-item:hover { border-color: var(--accent); }
+  .ai-rank {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ai-result-item:nth-child(2) .ai-rank { background: var(--green); }
+  .ai-result-item:nth-child(3) .ai-rank { background: var(--gold); }
+  .ai-route { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .ai-reason { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; font-weight: 300; }
+  .ai-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ai-tag {
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .ai-match-tag {
+    background: var(--accent-light) !important;
+    color: var(--accent-dark) !important;
+    font-weight: 600 !important;
+  }
+
+  /* ── Quick Match Table ── */
+  .quick-table-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .quick-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .quick-table-wrap thead {
+    background: var(--bg);
+  }
+  .quick-table-wrap th {
+    text-align: left;
+    padding: 13px 20px;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .quick-table-wrap td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+  .quick-table-wrap tr:last-child td { border-bottom: none; }
+  .quick-table-wrap tbody tr {
+    transition: background 0.15s;
+  }
+  .quick-table-wrap tbody tr:hover { background: var(--bg); }
+  .situation {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .route-link {
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  .route-link:hover { opacity: 0.7; }
+  .reason { color: var(--text-secondary); font-size: 13px; font-weight: 300; }
+
+  /* ── Warnings ── */
+  .warning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .warning-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .warning-card:hover {
+    border-color: var(--danger);
+    box-shadow: var(--shadow);
+  }
+  .warning-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--danger-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .warning-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .warning-content p { font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; font-weight: 300; }
+  .w-routes { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+  /* ── Rank Tabs ── */
+  .rank-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .rank-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--text-secondary);
+    font-family: inherit;
+  }
+  .rank-tab.active {
+    background: var(--text);
+    color: white;
+    border-color: var(--text);
+  }
+  .rank-tab:hover:not(.active) {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  /* ── Route Cards Grid ── */
+  .route-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .route-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s, border-color 0.18s;
+    box-shadow: var(--shadow-sm);
+  }
+  .route-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .rc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .rc-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .rc-flag { font-size: 22px; }
+  .rc-stars { font-size: 13px; color: var(--gold); letter-spacing: 1px; white-space: nowrap; }
+  .rc-price {
+    font-size: 12px;
+    color: var(--danger);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .rc-price strong { font-size: 16px; }
+  .rc-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    font-weight: 300;
+  }
+  .rc-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rc-tag {
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,25,23,0.55);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    animation: modalIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.94) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid var(--border-light);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-title-wrap {}
+  .modal-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-days {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .modal-close {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    color: var(--text-secondary);
+  }
+  .modal-close:hover { background: var(--border); }
+  .modal-body { padding: 28px; }
+  .modal-section { margin-bottom: 28px; }
+  .modal-section:last-child { margin-bottom: 0; }
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-light);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .info-item {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .info-item .label { font-size: 10px; color: var(--text-muted); margin-bottom: 3px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .info-item .value { font-size: 14px; font-weight: 600; }
+  .info-item .value.red { color: var(--danger); }
+  .info-item .value.small { font-size: 12px; font-weight: 400; }
+
+  .verdict-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    border-left: 3px solid var(--accent);
+    font-weight: 300;
+  }
+
+  .risk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .risk-tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .risk-tag.high { background: var(--danger-light); color: var(--danger); }
+  .risk-tag.medium { background: var(--gold-light); color: var(--gold); }
+  .risk-tag.low { background: var(--green-light); color: var(--green); }
+
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pros-cons-col h4 { font-size: 12px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+  .pros-cons-col.positive h4 { color: var(--green); }
+  .pros-cons-col.negative h4 { color: var(--danger); }
+  .pros-cons-col ul { list-style: none; }
+  .pros-cons-col li {
+    padding: 4px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    border-bottom: 1px dashed var(--border-light);
+    line-height: 1.5;
+  }
+  .pros-cons-col li:last-child { border-bottom: none; }
+  .pros-cons-col li::before { content: '· '; font-weight: 700; }
+
+  .itinerary-list { display: flex; flex-direction: column; gap: 8px; }
+  .itinerary-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+  .itinerary-item .day {
+    width: 38px; height: 38px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+  }
+  .itinerary-item .content .title { font-weight: 600; margin-bottom: 2px; font-size: 13px; }
+  .itinerary-item .content .spot { color: var(--text-secondary); font-weight: 300; font-size: 12px; line-height: 1.5; }
+
+  .highlight-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .highlight-tag {
+    background: var(--gold-light);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .decision-box {
+    background: linear-gradient(135deg, #FDFCFA, #F9F3ED);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--accent-dark);
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 300;
+    border-top: 1px solid var(--border-light);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .finalists { grid-template-columns: 1fr; }
+    .quick-table-wrap { font-size: 13px; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+    .pros-cons { grid-template-columns: 1fr; }
+    .hero { padding: 40px 20px 36px; }
+    .modal-title { font-size: 18px; }
+    .modal-body { padding: 20px; }
+    .route-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .header h1 { font-size: 16px; }
+    .route-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+    .search-btn { padding: 12px 18px; }
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeUp 0.4s ease both; }
+  .delay-1 { animation-delay: 0.05s; }
+  .delay-2 { animation-delay: 0.10s; }
+  .delay-3 { animation-delay: 0.15s; }
+  .delay-4 { animation-delay: 0.20s; }
+  .delay-5 { animation-delay: 0.25s; }
+  .delay-6 { animation-delay: 0.30s; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-brand-icon">🗺️</div>
+      <div>
+        <h1>团建路线决策工具</h1>
+        <p>2026 · 成都出发</p>
+      </div>
+    </div>
+    <div class="header-badge">20条路线</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span>✨</span>
+    <span>不再纠结，3秒出答案</span>
+  </div>
+  <h2>你的团建，<em>值得去对的地方</em></h2>
+  <p>从预算、年假、体力、风景、人文、团建效果六个维度，帮你找到最适合团队的那条路</p>
+
+  <div class="search-section">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="试试：预算1万、年假3天、不想太累、想出国"
+        onkeydown="if(event.key==='Enter')doRecommend()"
+      />
+    </div>
+    <div class="search-hint">输入后按 Enter，或点击「🔍 帮我推荐」</div>
+    <button class="search-btn" onclick="doRecommend()" style="display:none"></button>
+  </div>
+</section>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- AI Recommendation -->
+  <section id="ai-result">
+    <div class="ai-result-card">
+      <div class="ai-result-header">
+        <span>✨</span>
+        <span>为你推荐</span>
+      </div>
+      <div class="ai-result-list" id="ai-result-list"></div>
+    </div>
+  </section>
+
+  <!-- Finalists -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">🏆 三大决赛选手</h2>
+      <span class="section-count">综合最优解</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="finalists" id="finalists"></div>
+  </section>
+
+  <!-- Quick Match -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">📋 按需求抄答案</h2>
+      <span class="section-count">12种情况</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="quick-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>你的情况</th>
+            <th>首选</th>
+            <th>备选</th>
+            <th>理由</th>
+          </tr>
+        </thead>
+        <tbody id="quick-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Warnings -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">⚠️ 决策前必看</h2>
+      <span class="section-count">9个隐藏风险</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="warning-grid" id="warning-grid"></div>
+  </section>
+
+  <!-- Ranks -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">📊 多维度榜单</h2>
+      <span class="section-count">6个维度</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="rank-tabs" id="rank-tabs"></div>
+    <div class="route-grid" id="rank-grid"></div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<div class="footer">
+  数据来源：26年王者项目组团建路线方案.xlsx · 2026年4月
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// ROUTE DATA
+// ═══════════════════════════════════════════════
+const routes = [
+  {
+    id: 'xibanya',
+    name: '西班牙',
+    flag: '🇪🇸',
+    type: 'foreign',
+    days: '9天',
+    price: 20000,
+    priceNote: '不含餐',
+    flight: '成都→深圳→马德里（转2次）',
+    flightTime: '约15h+',
+    visa: '申根团签10-15工作日',
+    hotel: '马德里/巴塞罗那4钻酒店',
+    teamSize: '20-40人',
+    season: '5-6月气候完美 15-28℃',
+    score: { nature: 4, culture: 10, cost: 3, team: 7, convenience: 4, photo: 7 },
+    pros: ['艺术顶级：普拉多+高迪+王宫', '气候完美', '美食好吃', '环线不走回头路', '节奏舒适'],
+    cons: ['转2次机折腾', '2万不含餐，吃饭另加3000+', '需约7-8天年假'],
+    risks: [
+      { label: '签证卡线', level: 'high' },
+      { label: '费用偏高', level: 'medium' }
+    ],
+    tags: ['艺术', '古城', '高迪', '美食'],
+    desc: '艺术与古城的完美环线，综合最强最稳妥',
+    highlights: ['普拉多博物馆', '圣家堂', '托莱多古城', '塞哥维亚城堡'],
+    itinerary: [
+      { day: 'D1', title: '成都→马德里', spot: '太阳门广场 / 西班牙王宫（入内·约3h）' },
+      { day: 'D2', title: '马德里', spot: '普拉多博物馆（入内）· 丽池公园' },
+      { day: 'D3', title: '马德里→托莱多→马德里', spot: '托莱多古城·主教堂（入内）' },
+      { day: 'D4', title: '马德里→塞哥维亚→马德里', spot: '古罗马高架引水桥·塞哥维亚大教堂·阿尔卡萨城堡' },
+      { day: 'D5', title: '马德里→巴塞罗那（高铁）', spot: '桂尔公园（入内·高迪）' },
+      { day: 'D6', title: '巴塞罗那', spot: '圣家堂（入内）· 巴特罗之家' },
+      { day: 'D7', title: '巴塞罗那→马德里（高铁）', spot: '巴塞罗那大教堂·圣保罗医院（入内）' },
+      { day: 'D8-9', title: '马德里→成都', spot: '' }
+    ],
+    verdict: '预算够、年假够、想要一次完整丰富的欧洲体验 → 首选',
+    recommendReason: '没有明显短板的综合最优解，艺术+古城+美食全覆盖，回来后每个人都能聊很久'
+  },
+  {
+    id: 'xinjiang',
+    name: '新疆',
+    flag: '🏔️',
+    type: 'domestic',
+    days: '8天7晚',
+    price: 13800,
+    priceNote: '',
+    flight: '成都→伊宁（飞机约4-5h）',
+    flightTime: '4-5h',
+    visa: '不用签证',
+    hotel: '当地优质酒店',
+    teamSize: '20-30人',
+    season: '5-6月草原最美窗口期',
+    score: { nature: 10, culture: 6, cost: 6, team: 10, convenience: 5, photo: 10 },
+    pros: ['中国夏天风景天花板', '共享震撼天然凝聚团队', '5-6月唯一窗口期', '不用签证不用倒时差'],
+    cons: ['8天长+车程累', '1.38万国内最贵', '需6天年假'],
+    risks: [
+      { label: '路程远很累', level: 'high' },
+      { label: '年假消耗大', level: 'high' }
+    ],
+    tags: ['草原', '雪山', '团建', '风景'],
+    desc: '中国夏天唯一答案，5-6月限定期风景天花板',
+    highlights: ['夏塔冰川', '喀拉峻人体草原', '特克斯八卦城', '昭苏花海'],
+    itinerary: [
+      { day: 'D1', title: '成都→伊宁', spot: '抵达入住' },
+      { day: 'D2', title: '伊宁→夏塔古道', spot: '木扎尔特冰川脚下·草原+雪山极致反差' },
+      { day: 'D3', title: '夏塔→昭苏', spot: '昭苏草原（天马故乡）· 油菜花/香紫苏花海' },
+      { day: 'D4', title: '昭苏→喀拉峻草原', spot: '人体草原·阔克苏大峡谷' },
+      { day: 'D5', title: '喀拉峻→特克斯八卦城', spot: '世界最大八卦城·离街民俗村' },
+      { day: 'D6-8', title: '返回成都', spot: '' }
+    ],
+    verdict: '愿意吃苦换风景、重视团队凝聚力 → 首选',
+    recommendReason: '共享震撼带来的团队凝聚力是无价的，一起坐8天车看了同一片草原，这种记忆比任何团建游戏都牢固'
+  },
+  {
+    id: 'dunhuang',
+    name: '敦煌',
+    flag: '🐪',
+    type: 'domestic',
+    days: '4天3晚',
+    price: 6000,
+    priceNote: '门票全包856元',
+    flight: '成都双流→敦煌（直飞2h25m）',
+    flightTime: '2.25h直飞',
+    visa: '不用签证',
+    hotel: '敦煌福朋喜来登（5钻）',
+    teamSize: '20-40人',
+    season: '5-6月干燥炎热，需防晒',
+    score: { nature: 8, culture: 9, cost: 10, team: 8, convenience: 10, photo: 8 },
+    pros: ['只请1天年假！', '5钻喜来登+直飞+门票全包856元', '《又见敦煌》全团共情神器', '丝路文明独一无二'],
+    cons: ['只有4天太短', '干燥炎热', '内容集中在前两天'],
+    risks: [
+      { label: '天数短', level: 'medium' }
+    ],
+    tags: ['性价比', '丝路', '莫高窟', '省心'],
+    desc: '请1天假+6000块+5钻酒店的效率怪兽',
+    highlights: ['莫高窟', '《又见敦煌》演出', '鸣沙山月牙泉', '雅丹魔鬼城', '玉门关'],
+    itinerary: [
+      { day: 'D1', title: '成都→敦煌', spot: '《又见敦煌》实景演出（沉浸式·298元含）' },
+      { day: 'D2', title: '敦煌', spot: '莫高窟（238元含）· 鸣沙山月牙泉（110元含）' },
+      { day: 'D3', title: '敦煌', spot: '玉门关（90元含）· 雅丹魔鬼城（120元含）' },
+      { day: 'D4', title: '敦煌→成都', spot: '18:35起飞，晚9点到' }
+    ],
+    verdict: '大家都忙、年假少、想省钱又要有品质 → 首选',
+    recommendReason: '1天假+6000块+5钻酒店+世界级内容，效率怪兽。直飞+不换酒店+门票全包+《又见敦煌》全团共情'
+  },
+  {
+    id: 'yidalali',
+    name: '意大利',
+    flag: '🇮🇹',
+    type: 'foreign',
+    days: '9天',
+    price: 20500,
+    priceNote: '不含餐',
+    flight: '成都→罗马→米兰（转1次+境内飞）',
+    flightTime: '约13h',
+    visa: '申根团签10-15工作日',
+    hotel: '米兰/佛罗伦萨/锡耶纳/罗马4钻',
+    teamSize: '20-40人',
+    season: '5-6月',
+    score: { nature: 5, culture: 10, cost: 3, team: 6, convenience: 3, photo: 8 },
+    pros: ['大卫真迹+梵蒂冈西斯廷', '斗兽场+圣家堂', '文艺复兴浓度全球最高', '顺向环线'],
+    cons: ['日均15000步+体力消耗极大', '2万不含餐', '需提前预约部分景点'],
+    risks: [
+      { label: '签证卡线', level: 'high' },
+      { label: '体力消耗大', level: 'high' }
+    ],
+    tags: ['人文', '艺术', '博物馆', '世界遗产'],
+    desc: '欧洲人文浓度天花板，艺术爱好者的朝圣地',
+    highlights: ['乌菲齐美术馆', '大卫真迹', '斗兽场', '梵蒂冈', '比萨斜塔'],
+    itinerary: [
+      { day: 'D1', title: '成都→罗马→米兰', spot: '米兰大教堂·埃马努埃莱二世长廊' },
+      { day: 'D2', title: '米兰→比萨→佛罗伦萨', spot: '奇迹广场（比萨斜塔+大教堂+洗礼堂）' },
+      { day: 'D3', title: '佛罗伦萨', spot: '乌菲齐美术馆（入内）· 学院美术馆（入内·大卫）' },
+      { day: 'D4', title: '佛罗伦萨', spot: '圣母百花大教堂·领主广场·老桥' },
+      { day: 'D5', title: '佛罗伦萨→锡耶纳', spot: '田野广场·锡耶纳大教堂' },
+      { day: 'D6', title: '锡耶纳→罗马', spot: '斗兽场·许愿池·纳沃纳广场夜游' },
+      { day: 'D7', title: '罗马', spot: '梵蒂冈：圣彼得大教堂+博物馆/西斯廷礼拜堂' },
+      { day: 'D8-9', title: '罗马→成都', spot: '' }
+    ],
+    verdict: '人文艺术爱好者 → 首选',
+    recommendReason: '文艺复兴浓度天花板，视觉盛宴+精神享受拉满，一天看完别人一辈子学的美术史'
+  },
+  {
+    id: 'bingdao',
+    name: '冰岛',
+    flag: '🇮🇸',
+    type: 'foreign',
+    days: '9天',
+    price: 37800,
+    priceNote: '不含餐',
+    flight: '成都→巴黎→雷克雅未克（转2次）',
+    flightTime: '约17h+',
+    visa: '申根团签10-15工作日',
+    hotel: '雷克雅未克等地4星（每天换酒店）',
+    teamSize: '20-40人',
+    season: '5月底极昼季，晚10点天亮',
+    score: { nature: 10, culture: 6, cost: 1, team: 5, convenience: 1, photo: 10 },
+    pros: ['地球上最像外星球的地方', '黑沙滩+冰河湖+冰川徒步+间歇泉全覆盖', '极昼奇观'],
+    cons: ['3.78万最贵', '每天换酒店', '两次转机+凌晨到达', '天气多变风超大'],
+    risks: [
+      { label: '费用爆炸', level: 'high' },
+      { label: '航班折磨', level: 'high' },
+      { label: '签证卡线', level: 'high' },
+      { label: '体力双杀', level: 'high' }
+    ],
+    tags: ['极光替代', '冰川', '摄影', '自然奇观'],
+    desc: '地球上最像外星球的地方，风景无敌但贵且累',
+    highlights: ['草帽山', '冰河湖船游', '黑沙滩', '飞机残骸', '蓝湖温泉', '冰川徒步'],
+    itinerary: [
+      { day: 'D1', title: '成都→巴黎→雷克雅未克', spot: '抵达冰岛首都' },
+      { day: 'D2', title: '雷克雅未克→斯奈山半岛', spot: '草帽山·黑教堂·海豹聚集地' },
+      { day: 'D3', title: '黄金圈', spot: '辛格维利尔国家公园·间歇泉·黄金瀑布' },
+      { day: 'D4', title: '冰河湖→钻石沙滩', spot: '杰古沙龙冰河湖（船游）·钻石沙滩' },
+      { day: 'D5', title: '黑沙滩→教堂城', spot: '黑沙滩·飞机残骸·索尔黑马冰川徒步（3h）' },
+      { day: 'D6', title: '教堂城→雷克雅未克', spot: '斯克加瀑布·塞里雅兰瀑布（可走到瀑布背后）' },
+      { day: 'D7', title: '雷克雅未克市区', spot: '蓝湖温泉（入内·约1h）' },
+      { day: 'D8-9', title: '雷克雅未克→巴黎→成都', spot: '' }
+    ],
+    verdict: '想要地球上最好的风景、钱和时间都给够 → 值得去',
+    recommendReason: '每一处都是国家地理封面，但请做好花钱+受累的双重准备'
+  },
+  {
+    id: 'ao Dong',
+    name: '澳东海岸',
+    flag: '🇦🇺',
+    type: 'foreign',
+    days: '9天',
+    price: 23800,
+    priceNote: '含8餐',
+    flight: '成都天府→墨尔本（直飞12h）',
+    flightTime: '12h直飞+境内3短飞',
+    visa: '澳洲个签，最少2周不保证',
+    hotel: 'Mercure Melbourne等国际4星',
+    teamSize: '20-30人',
+    season: '5-6月澳洲冬季较冷',
+    score: { nature: 9, culture: 6, cost: 4, team: 8, convenience: 6, photo: 9 },
+    pros: ['大洋路十二门徒+大堡礁+悉尼歌剧院+追海豚全覆盖', '海陆空三种体验', '第一次去澳洲首选'],
+    cons: ['2.38万较高', '澳洲冬季较冷', '个签时间不确定'],
+    risks: [
+      { label: '签证不确定', level: 'high' },
+      { label: '费用偏高', level: 'medium' }
+    ],
+    tags: ['海岛', '自然', '城市', '潜水'],
+    desc: '澳大利亚精华一站打包，第一次去澳洲首选',
+    highlights: ['大洋路十二门徒', '大堡礁浮潜', '悉尼歌剧院', '杰维斯湾追海豚', '普芬比利小火车'],
+    itinerary: [
+      { day: 'D1', title: '成都→墨尔本（直飞）', spot: '入住酒店' },
+      { day: 'D2', title: '墨尔本', spot: '联邦广场·涂鸦巷·维多利亚女王市场' },
+      { day: 'D3', title: '大洋路一日游', spot: '十二门徒岩·洛克阿德峡谷' },
+      { day: 'D4', title: '墨尔本→凯恩斯（飞机）', spot: '普芬比利蒸汽小火车' },
+      { day: 'D5', title: '凯恩斯', spot: '大堡礁出海一日游（绿岛·含午餐）' },
+      { day: 'D6', title: '凯恩斯→悉尼（飞机）', spot: '悉尼歌剧院（入内·30分钟中文讲解）' },
+      { day: 'D7', title: '悉尼', spot: '杰维斯湾出海追海豚' },
+      { day: 'D8', title: '悉尼自由活动', spot: '购物/休息' },
+      { day: 'D9', title: '抵达成都', spot: '' }
+    ],
+    verdict: '第一次出国团建求稳妥 → 备选',
+    recommendReason: '海陆空三种体验打包，城市+海岸+海洋全覆盖，内容密度极高'
+  },
+  {
+    id: 'ao Ta',
+    name: '澳塔斯马尼亚',
+    flag: '🇦🇺',
+    type: 'foreign',
+    days: '9天',
+    price: 26000,
+    priceNote: '含8餐',
+    flight: '成都天府→墨尔本（直飞12h）',
+    flightTime: '12h直飞+境内飞塔岛',
+    visa: '澳洲个签，最少2周不保证',
+    hotel: 'ibis Styles Hobart等（部分条件一般）',
+    teamSize: '20-30人',
+    season: '5-6月塔岛冬季5-15℃冷',
+    score: { nature: 9, culture: 5, cost: 3, team: 6, convenience: 3, photo: 9 },
+    pros: ['小众荒野探险', '摇篮山+菲瑟涅+布鲁尼岛', '人少干净出片'],
+    cons: ['塔岛冬季最冷', '山路多设施不如mainland', '2.6万第二贵'],
+    risks: [
+      { label: '签证不确定', level: 'high' },
+      { label: '条件艰苦', level: 'high' },
+      { label: '费用高', level: 'high' }
+    ],
+    tags: ['小众', '荒野', '摄影', '自然'],
+    desc: '澳洲小众荒野探险，人少出片但条件艰苦',
+    highlights: ['布鲁尼岛', '惠灵顿山', '菲瑟涅国家公园', '摇篮山', '谢菲德壁画小镇'],
+    itinerary: [
+      { day: 'D1', title: '成都→墨尔本（直飞）', spot: 'Citywalk' },
+      { day: 'D2', title: '墨尔本', spot: '自由探索' },
+      { day: 'D3', title: '墨尔本→霍巴特（飞机）', spot: '抵达塔州首府' },
+      { day: 'D4', title: '霍巴特', spot: '布鲁尼岛（轮渡）·惠灵顿山' },
+      { day: 'D5', title: '霍巴特→菲瑟涅→朗塞斯顿', spot: '菲瑟涅国家公园（粉红峭壁）' },
+      { day: 'D6', title: '朗塞斯顿→摇篮山→壁画小镇', spot: '摇篮山（心形湖泊）·谢菲德壁画小镇' },
+      { day: 'D7', title: '朗塞斯顿→悉尼（飞机）', spot: '悉尼自由活动' },
+      { day: 'D8-9', title: '抵达成都', spot: '' }
+    ],
+    verdict: '二刷澳大利亚、想玩点不一样的 → 可选',
+    recommendReason: '原始荒野+人少出片，但条件艰苦需做好心理准备'
+  },
+  {
+    id: 'xinxilan',
+    name: '新西兰',
+    flag: '🇳🇿',
+    type: 'foreign',
+    days: '9天',
+    price: 24000,
+    priceNote: '含6餐',
+    flight: '成都→浦东→奥克兰→皇后镇（转1次）',
+    flightTime: '约16h+',
+    visa: '团签15工作日 / 个签建议1个月',
+    hotel: 'Holiday Inn等国际4星',
+    teamSize: '20-30人',
+    season: '5-6月秋冬0-10℃，需带厚衣服',
+    score: { nature: 10, culture: 6, cost: 4, team: 8, convenience: 2, photo: 10 },
+    pros: ['星空+雪山+冰川湖+观鲸+魔戒小镇', '风景纯净度全球顶尖', '每帧都是壁纸'],
+    cons: ['秋冬0-10℃很冷', '上海转机长待机约16h+', '2.4万偏高'],
+    risks: [
+      { label: '航班折磨', level: 'high' },
+      { label: '天气冷', level: 'medium' }
+    ],
+    tags: ['星空', '雪山', '冰川', '摄影'],
+    desc: '中土世界的纯净净土，每一帧都是壁纸',
+    highlights: ['格林诺奇（魔戒小镇）', '蒂卡波湖星空', '库克山', '瓦纳卡湖孤独的树', '凯库拉观鲸'],
+    itinerary: [
+      { day: 'D1', title: '成都→上海→奥克兰', spot: '中转' },
+      { day: 'D2', title: '奥克兰→皇后镇（早班机）', spot: '格林诺奇（魔戒拍摄地）' },
+      { day: 'D3', title: '皇后镇', spot: '自由活动（可选跳伞/蹦极/蒸汽船）' },
+      { day: 'D4', title: '皇后镇→库克山→周边小镇', spot: '瓦纳卡湖（孤独的树）·库克山徒步' },
+      { day: 'D5', title: '蒂卡波湖→基督城', spot: '好牧羊人教堂·南极探险中心' },
+      { day: 'D6', title: '基督城→凯库拉', spot: '城市City Walk' },
+      { day: 'D7', title: '凯库拉→基督城→奥克兰', spot: '出海观鲸（全年可看抹香鲸）' },
+      { day: 'D8', title: '奥克兰市区', spot: 'City Walk' },
+      { day: 'D9', title: '抵达成都', spot: '' }
+    ],
+    verdict: '想要地球上最干净的风景 → 可选',
+    recommendReason: '纯净到每一张都是壁纸级别，但上海转机长待机极其消耗精力'
+  },
+  {
+    id: 'maerdaifu',
+    name: '马尔代夫',
+    flag: '🇲🇻',
+    type: 'foreign',
+    days: '6天5晚',
+    price: 11000,
+    priceNote: '一价全包',
+    flight: '成都→马累（直飞4h）',
+    flightTime: '4h直飞',
+    visa: '✅ 免签',
+    hotel: '康杜玛岛Kandooma（2晚花园别墅+2晚水上别墅）',
+    teamSize: '10-20人',
+    season: '5-6月开始雨季偶有阵雨',
+    score: { nature: 7, culture: 2, cost: 6, team: 2, convenience: 9, photo: 7 },
+    pros: ['直飞4h免签', '水上别墅+一价全包+浮潜+日落游船', '极致放松'],
+    cons: ['团建互动性几乎为零', '6月雨季偶有阵雨', '人数限制10-20人'],
+    risks: [
+      { label: '人数限制', level: 'medium' },
+      { label: '团建弱', level: 'medium' }
+    ],
+    tags: ['海岛', '躺平', '免签', '度假'],
+    desc: '4小时飞到的躺平天堂，极致放松但团建互动为零',
+    highlights: ['水上别墅', '每日浮潜课程', '浮潜之旅', '日落游船', 'SPA'],
+    itinerary: [
+      { day: 'D1', title: '成都→马累→快艇上岛', spot: '抵达康杜玛岛Kandooma' },
+      { day: 'D2-4', title: '岛上自由活动', spot: '浮潜课程/浮潜之旅/日落游船/SPA/鲨鱼浮潜' },
+      { day: 'D5', title: '岛上→马累送机', spot: '退房离岛' },
+      { day: 'D6', title: '抵达成都', spot: '凌晨05:30' }
+    ],
+    verdict: '只想躺平、不介意各玩各的 → 首选',
+    recommendReason: '直飞4h免签+水上别墅+一价全包，真正的纯躺'
+  },
+  {
+    id: 'balidao',
+    name: '巴厘岛',
+    flag: '🇮🇩',
+    type: 'foreign',
+    days: '6天5晚',
+    price: 8000,
+    priceNote: '落地签$35未含',
+    flight: '成都天府→巴厘岛（直飞6.5h）',
+    flightTime: '6.5h直飞',
+    visa: '落地签$35',
+    hotel: '穆丽雅度假村（顶级度假村）',
+    teamSize: '10-60人',
+    season: '5-6月旱季天气最佳',
+    score: { nature: 7, culture: 6, cost: 7, team: 2, convenience: 7, photo: 8 },
+    pros: ['穆丽雅顶级度假村', '直飞6.5h', '8000块住得很好', '旱季天气最佳'],
+    cons: ['行程完全自由活动各玩各的', '落地签需付$35'],
+    risks: [
+      { label: '团建弱', level: 'medium' }
+    ],
+    tags: ['海岛', '度假村', '自由活动'],
+    desc: '8000块住顶级度假村，全自由活动需自行规划',
+    highlights: ['穆丽雅度假村', '佩尼达岛', '德格拉朗梯田', 'Rock Bar'],
+    itinerary: [
+      { day: 'D1', title: '成都→巴厘岛', spot: '入住穆丽雅度假村' },
+      { day: 'D2', title: '乌布一日游', spot: '圣泉寺·德格拉朗梯田·乌布皇宫' },
+      { day: 'D3', title: '佩尼达岛一日游', spot: '精灵坠崖·天使浴池·钻石海滩' },
+      { day: 'D4', title: '自由活动', spot: '海神庙/水明漾/冲浪/SPA/Rock Bar' },
+      { day: 'D5', title: '自由活动/送机', spot: '最后购物' },
+      { day: 'D6', title: '抵达成都', spot: '凌晨05:30' }
+    ],
+    verdict: '预算有限又想出国住好的团队 → 备选',
+    recommendReason: '8000块住了平时舍不得住的顶级度假村，但行程完全自由活动'
+  },
+  {
+    id: 'qingmai',
+    name: '清迈',
+    flag: '🇹🇭',
+    type: 'foreign',
+    days: '5天4晚',
+    price: 4500,
+    priceNote: '含酒店',
+    flight: '成都天府→清迈（直飞2.5h）',
+    flightTime: '2.5h直飞',
+    visa: '✅ 免签',
+    hotel: '清迈美平洲际酒店 / 贝拉娜拉酒店',
+    teamSize: '10-60人',
+    season: '6月30-35℃较热',
+    score: { nature: 4, culture: 6, cost: 10, team: 3, convenience: 10, photo: 5 },
+    pros: ['免签+直飞2.5h最快', '4000-5000块最便宜出国线', '请假最友好（只需3天年假）'],
+    cons: ['5天太短', '完全自由活动', '6月30-35℃较热'],
+    risks: [
+      { label: '天数短', level: 'medium' },
+      { label: '团建弱', level: 'medium' }
+    ],
+    tags: ['性价比', '免签', '泰式', '便宜'],
+    desc: '性价比核武器，5000块出国度假，请假最友好的出国线',
+    highlights: ['300+寺庙', '周末夜市', '素贴山双龙寺', '马杀鸡', '咖啡馆'],
+    itinerary: [
+      { day: 'D1', title: '成都→清迈（晚班机）', spot: '抵达入住·夜逛周末夜市' },
+      { day: 'D2', title: '清迈古城', spot: '契迪龙寺·帕辛寺·宁曼路' },
+      { day: 'D3', title: '素贴山一日游', spot: '双龙寺·蒲屏皇宫·塔佩门' },
+      { day: 'D4', title: '自由活动', spot: '大象营/漂流/温泉/马杀鸡' },
+      { day: 'D5', title: '清迈→成都', spot: '晚班机' }
+    ],
+    verdict: '想出国又不想花太多钱、年假紧张 → 首选',
+    recommendReason: '用不到5000块完成了完整的出国度假体验，物价极低'
+  },
+  {
+    id: 'hanguo',
+    name: '韩国',
+    flag: '🇰🇷',
+    type: 'foreign',
+    days: '5天4晚',
+    price: 6200,
+    priceNote: '酒店不含早',
+    flight: '成都→首尔（直飞3.5h）',
+    flightTime: '3.5h直飞',
+    visa: '团签15工作日',
+    hotel: '东大门诺富特大使酒店（不含早）',
+    teamSize: '10-30人',
+    season: '全年适宜',
+    score: { nature: 2, culture: 6, cost: 6, team: 3, convenience: 8, photo: 6 },
+    pros: ['直飞3.5h白天飞', '时间规律生物钟正常', '景福宫韩服+弘大夜生活+汉江picnic'],
+    cons: ['酒店不含早', '全自由活动', '6200块偏贵'],
+    risks: [
+      { label: '酒店不含早', level: 'medium' },
+      { label: '团建弱', level: 'medium' }
+    ],
+    tags: ['K-pop', '韩服', '美食', '购物'],
+    desc: '3.5小时直飞都市时尚之旅，全自由活动',
+    highlights: ['景福宫韩服', '弘大夜生活', '汉江野餐', '广藏市场', '汗蒸幕'],
+    itinerary: [
+      { day: 'D1', title: '成都→首尔（上午）', spot: '入住·明洞逛街' },
+      { day: 'D2', title: '首尔', spot: '景福宫（韩服）·北村韩屋村·弘大夜生活' },
+      { day: 'D3', title: '首尔', spot: '南怡岛/乐天世界/COEX星空图书馆' },
+      { day: 'D4', title: '首尔', spot: 'DMZ非武装地带半日游·汉江picnic' },
+      { day: 'D5', title: '首尔→成都（下午）', spot: '购物/机场' }
+    ],
+    verdict: '想体验K-pop和韩式美食、时间规律 → 可选',
+    recommendReason: '白天飞时间规律生物钟完全正常，但全自由+酒店不含早隐性成本高'
+  },
+  {
+    id: 'jiuzhaigou',
+    name: '九寨沟',
+    flag: '🏔️',
+    type: 'domestic',
+    days: '5天4晚',
+    price: 6500,
+    priceNote: '',
+    flight: '成都→九黄机场（飞机1h）',
+    flightTime: '1h',
+    visa: '不用签证',
+    hotel: '携程4钻',
+    teamSize: '20-40人',
+    season: '5-6月水量充沛但非最美季节',
+    score: { nature: 9, culture: 4, cost: 6, team: 6, convenience: 8, photo: 9 },
+    pros: ['108个彩色海子', '童话世界名不虚传', '拍照顶级'],
+    cons: ['旺季人多', '黄龙海拔3000m+高反风险', '秋季彩林才是最美季节'],
+    risks: [
+      { label: '高反风险', level: 'medium' },
+      { label: '旺季人多', level: 'medium' }
+    ],
+    tags: ['自然', '摄影', '经典'],
+    desc: '童话世界经典款，拍照顶级但旺季人多',
+    highlights: ['五花海', '长海', '镜海', '诺日朗瀑布', '黄龙五彩池'],
+    itinerary: [
+      { day: 'D1', title: '成都→九寨沟', spot: '抵达入住' },
+      { day: 'D2', title: '九寨沟全天', spot: '108个海子·诺日朗瀑布·珍珠滩' },
+      { day: 'D3', title: '黄龙', spot: '五彩池钙华彩池群（人间瑶池）' },
+      { day: 'D4-5', title: '返回成都', spot: '' }
+    ],
+    verdict: '经典不出错路线 → 备选',
+    recommendReason: '经典不出错，拍照顶级，但旺季人多+高反风险'
+  },
+  {
+    id: 'ningxia',
+    name: '宁夏',
+    flag: '🏜️',
+    type: 'domestic',
+    days: '5天4晚',
+    price: 5600,
+    priceNote: '',
+    flight: '成都→银川（飞机2h）',
+    flightTime: '2h',
+    visa: '不用签证',
+    hotel: '星星酒店（沙漠特色，极难订）',
+    teamSize: '20-40人',
+    season: '5-6月沙漠不热20-30℃最佳',
+    score: { nature: 7, culture: 6, cost: 7, team: 9, convenience: 8, photo: 7 },
+    pros: ['沙漠骑骆驼天然团队活动', '围坐星空下夜聊绝佳破冰', '星星酒店独一无二'],
+    cons: ['星星酒店极难预订', '5天偏短'],
+    risks: [
+      { label: '酒店难订', level: 'high' }
+    ],
+    tags: ['沙漠', '星空', '团建', '西夏'],
+    desc: '沙漠中的团建游乐场，互动性极强',
+    highlights: ['沙坡头骑骆驼', '星星酒店银河', '西夏王陵', '镇北堡影城'],
+    itinerary: [
+      { day: 'D1', title: '成都→中卫', spot: '抵达' },
+      { day: 'D2', title: '沙坡头/腾格里沙漠', spot: '沙漠骑骆驼·滑沙·沙漠越野' },
+      { day: 'D3', title: '星星酒店', spot: '躺在沙漠中看银河星空' },
+      { day: 'D4', title: '银川', spot: '西夏王陵·贺兰山岩画·镇北堡影城' },
+      { day: 'D5', title: '银川→成都', spot: '' }
+    ],
+    verdict: '想做团队建设、重视互动 → 备选',
+    recommendReason: '沙漠集体活动+围坐星空下夜聊，天然让人放下手机打开话匣子'
+  },
+  {
+    id: 'fujian',
+    name: '福建',
+    flag: '🏘️',
+    type: 'domestic',
+    days: '6天5晚',
+    price: 5800,
+    priceNote: '',
+    flight: '成都→泉州/厦门（飞机2.5h）',
+    flightTime: '2.5h',
+    visa: '不用签证',
+    hotel: '携程4-5钻',
+    teamSize: '20-40人',
+    season: '5-6月梅雨季节',
+    score: { nature: 6, culture: 9, cost: 7, team: 6, convenience: 7, photo: 7 },
+    pros: ['泉州众神之城', '客家土楼世界遗产', '鼓浪屿文艺岛', '美食丰富'],
+    cons: ['梅雨季可能连续下雨', '车程较多'],
+    risks: [
+      { label: '梅雨天气', level: 'high' }
+    ],
+    tags: ['人文', '世界遗产', '美食', '海岛'],
+    desc: '半城烟火半城仙的文化之旅',
+    highlights: ['泉州开元寺', '土楼四菜一汤', '鼓浪屿日光岩', '面线糊/土笋冻/沙茶面'],
+    itinerary: [
+      { day: 'D1', title: '成都→泉州', spot: '抵达入住' },
+      { day: 'D2', title: '泉州古城', spot: '开元寺·清净寺·关岳庙·西街' },
+      { day: 'D3', title: '泉州→土楼', spot: '振成楼/承启楼/田螺坑四菜一汤' },
+      { day: 'D4-5', title: '土楼→鼓浪屿/厦门', spot: '日光岩·万国建筑·菽庄花园' },
+      { day: 'D6', title: '厦门→成都', spot: '' }
+    ],
+    verdict: '人文艺术爱好者、想看土楼 → 可选',
+    recommendReason: '泉州人文深度经常被低估，众神之城+世界遗产+文艺岛三合一'
+  },
+  {
+    id: 'shanxi',
+    name: '山西',
+    flag: '⛩️',
+    type: 'domestic',
+    days: '6天5晚',
+    price: 6800,
+    priceNote: '',
+    flight: '成都→太原（飞机2h）',
+    flightTime: '2h',
+    visa: '不用签证',
+    hotel: '携程4-5钻',
+    teamSize: '20-40人',
+    season: '5-6月气候极佳20-28℃最佳',
+    score: { nature: 4, culture: 10, cost: 6, team: 5, convenience: 6, photo: 7 },
+    pros: ['云冈石窟+悬空寺+五台山+平遥古城', '北方人文密度天花板', '晋祠国宝级'],
+    cons: ['景点分散每天车程3-4h', '山西美食不如南方丰富'],
+    risks: [
+      { label: '车程长', level: 'medium' }
+    ],
+    tags: ['人文', '石窟', '古城', '佛教'],
+    desc: '五千年压缩在6天里，北方人文密度最高',
+    highlights: ['云冈石窟', '悬空寺', '五台山', '平遥古城', '晋祠'],
+    itinerary: [
+      { day: 'D1', title: '成都→太原→晋祠', spot: '晋祠（三绝三匾）' },
+      { day: 'D2', title: '太原→五台山', spot: '显通寺·塔院寺大白塔·菩萨顶' },
+      { day: 'D3', title: '五台山→悬空寺→大同', spot: '悬空寺·云冈石窟' },
+      { day: 'D4', title: '大同→平遥古城', spot: '日升昌票号·县衙·城墙' },
+      { day: 'D5-6', title: '平遥→太原→成都', spot: '' }
+    ],
+    verdict: '人文历史爱好者 → 备选',
+    recommendReason: '云冈石窟和悬空寺的现场冲击力远超照片，需要一定历史兴趣基础'
+  },
+  {
+    id: 'qingdao',
+    name: '青岛',
+    flag: '🌊',
+    type: 'domestic',
+    days: '5天4晚',
+    price: 4000,
+    priceNote: '',
+    flight: '成都→青岛（飞机2.5h）',
+    flightTime: '2.5h',
+    visa: '不用签证',
+    hotel: '富力艾美酒店（5钻）',
+    teamSize: '20-40人',
+    season: '5-6月舒适18-25℃，可能有海雾',
+    score: { nature: 6, culture: 5, cost: 9, team: 5, convenience: 9, photo: 6 },
+    pros: ['5钻艾美酒店', '返程傍晚17:50到很舒服', '4000块最便宜之一', '节奏慢酒店好'],
+    cons: ['5天可能偏长', '亮点不够密集'],
+    risks: [
+      { label: '亮点不够密', level: 'low' }
+    ],
+    tags: ['海滨', '啤酒', '轻松', '省心'],
+    desc: '最轻松省心的海边周末，5钻艾美+返程时间健康',
+    highlights: ['青岛啤酒博物馆', '崂山仰口', '八大关万国建筑', '小鱼山俯瞰红瓦绿树'],
+    itinerary: [
+      { day: 'D1', title: '成都→青岛', spot: '抵达入住' },
+      { day: 'D2', title: '青岛', spot: '青岛啤酒博物馆（原浆啤酒）' },
+      { day: 'D3', title: '青岛', spot: '崂山仰口风景区' },
+      { day: 'D4', title: '青岛', spot: '八大关·小鱼山公园·栈桥·海军博物馆' },
+      { day: 'D5', title: '青岛→成都', spot: '15:00-17:50' }
+    ],
+    verdict: '轻松省心、年假不太紧 → 备选',
+    recommendReason: '最轻松省心的路线之一，城市不大节奏慢酒店好费用低'
+  },
+  {
+    id: 'guizhou',
+    name: '贵州苗寨',
+    flag: '🎋',
+    type: 'domestic',
+    days: '5天4晚',
+    price: 3700,
+    priceNote: '',
+    flight: '成都东→凯里南（高铁4h42m）',
+    flightTime: '4.5h高铁',
+    visa: '不用签证',
+    hotel: '千户苗寨千云山房大酒店（4钻）×4晚不换酒店',
+    teamSize: '最高20人',
+    season: '全年适宜',
+    score: { nature: 7, culture: 8, cost: 10, team: 9, convenience: 8, photo: 7 },
+    pros: ['3700块国内最低价之一', '蜡染非遗体验+拦门酒仪式', '住苗寨4晚不换酒店', '团建互动性极强'],
+    cons: ['商业化程度较高', '高铁单程4.5h略长', '人数限制≤20人'],
+    risks: [
+      { label: '人数限制', level: 'medium' },
+      { label: '商业化', level: 'medium' }
+    ],
+    tags: ['苗寨', '非遗', '团建', '便宜'],
+    desc: '3700块的非遗社交局，互动最强国内线之一',
+    highlights: ['朗德苗寨拦门酒', '非遗蜡染手作', '千户苗寨万家灯火', '悬崖咖啡馆'],
+    itinerary: [
+      { day: 'D1', title: '成都→凯里（高铁）', spot: '抵达自由活动' },
+      { day: 'D2', title: '朗德苗寨→千户苗寨', spot: '十二道拦门酒·蜡染手作·入住千户苗寨' },
+      { day: 'D3', title: '千户苗寨全天', spot: '观景台·猪圈咖啡·苗族服饰旅拍' },
+      { day: 'D4-5', title: '自由活动/返回成都', spot: '' }
+    ],
+    verdict: '预算紧张、重视团建互动 → 首选',
+    recommendReason: '3700块是国内线地板价，但非遗体验+仪式感+景观全都有'
+  },
+  {
+    id: 'xishuangbanna',
+    name: '西双版纳',
+    flag: '🌴',
+    type: 'domestic',
+    days: '5天4晚',
+    price: 4500,
+    priceNote: '',
+    flight: '天府T2→嘎洒（直飞1h40m）',
+    flightTime: '1h40m直飞',
+    visa: '不用签证',
+    hotel: '纳伽S酒店（4钻）×4晚',
+    teamSize: '最高20人',
+    season: '5-6月湿热25-35℃+蚊虫较多+雨季开始',
+    score: { nature: 8, culture: 6, cost: 8, team: 6, convenience: 9, photo: 7 },
+    pros: ['直飞1.5h极短', '4KM雨林涉水徒步', '傣族风情+星光夜市', '告庄大金塔'],
+    cons: ['5-6月湿热蚊虫多', '雨季开始可能有阵雨'],
+    risks: [
+      { label: '天气湿热', level: 'medium' },
+      { label: '人数限制', level: 'medium' }
+    ],
+    tags: ['雨林', '傣族', '探险', '夜市'],
+    desc: '1.5小时直飞热带雨林探险，有挑战性',
+    highlights: ['基诺山4KM雨林徒步', '告庄大金塔', '曼听公园', '总佛寺', '星光夜市'],
+    itinerary: [
+      { day: 'D1', title: '成都→版纳（直飞）', spot: '自由活动' },
+      { day: 'D2', title: '基诺山雨林', spot: '4KM涉水徒步·告庄大金塔' },
+      { day: 'D3', title: '版纳', spot: '曼贺纳古寨·曼听公园·总佛寺' },
+      { day: 'D4', title: '全天自由活动', spot: '江边夜市/按摩/自由探索' },
+      { day: 'D5', title: '版纳→成都', spot: '12:05-13:50' }
+    ],
+    verdict: '喜欢自然和探险 → 可选',
+    recommendReason: '雨林探险有挑战性和趣味性，适合喜欢自然的团队'
+  },
+  {
+    id: 'puer',
+    name: '云南普洱',
+    flag: '🍃',
+    type: 'domestic',
+    days: '6天5晚',
+    price: 4600,
+    priceNote: '',
+    flight: '天府T2→普洱思茅（直飞1h45m）',
+    flightTime: '1h45m直飞',
+    visa: '不用签证',
+    hotel: '普林府花园酒店（4钻）×3晚 + 景迈山客栈×2晚',
+    teamSize: '最高21人',
+    season: '全年适宜',
+    score: { nature: 8, culture: 9, cost: 9, team: 8, convenience: 9, photo: 8 },
+    pros: ['世界文化遗产景迈山古茶林', '跑男同款+电影取景地', '咖啡庄园+茶马古道骑马', '0商业原始古寨'],
+    cons: ['景迈山住宿条件一般（客栈非豪华酒店）'],
+    risks: [
+      { label: '住宿条件一般', level: 'low' }
+    ],
+    tags: ['世界遗产', '茶文化', '咖啡', '小众'],
+    desc: '世界文化遗产+跑男同款的隐藏宝藏',
+    highlights: ['小凹子咖啡庄园', '茶马古道骑马', '古法制茶', '景迈山古茶林', '糯干古寨（0商业）'],
+    itinerary: [
+      { day: 'D1', title: '成都→普洱（直飞）', spot: '自由活动' },
+      { day: 'D2', title: '普洱', spot: '咖啡庄园·茶马古道骑马·古法制茶' },
+      { day: 'D3', title: '景迈山', spot: '遗产展示中心·古茶林自由活动' },
+      { day: 'D4', title: '景迈山', spot: '千年古茶园徒步·糯干古寨·芒洪寨落日' },
+      { day: 'D5', title: '景迈山→普洱', spot: '自由活动' },
+      { day: 'D6', title: '普洱→成都', spot: '20:25-21:55' }
+    ],
+    verdict: '追求差异化体验、世界遗产 → 首选',
+    recommendReason: '跑男同款+电影取景地+世界文化遗产+双重文化体验（茶+咖啡），内容丰富度碾压同价位'
+  }
+];
+
+// ═══════════════════════════════════════════════
+// REFERENCE DATA
+// ═══════════════════════════════════════════════
+const quickMatch = [
+  { situation: '预算充足 + 年假充裕，出国回忆', primary: 'xibanya', backup: 'yidalali', reason: '综合最强最稳，艺术+古城+美食，没短板' },
+  { situation: '想最大化团建效果，风景至上', primary: 'xinjiang', backup: 'ningxia', reason: '共享震撼=最强凝聚力，5-6月唯一窗口' },
+  { situation: '年假紧张 + 想省钱', primary: 'dunhuang', backup: 'guizhou', reason: '敦煌只请1天假！6000元+5钻酒店全包' },
+  { situation: '出国不想太累 + 中等预算', primary: 'maerdaifu', backup: 'qingmai', reason: '马尔代夫直飞4h免签躺平' },
+  { situation: '想要地球上最好的风景', primary: 'bingdao', backup: 'xinxilan', reason: '每一帧都是国家地理封面，但贵且累' },
+  { situation: '第一次出国团建求稳妥', primary: 'xibanya', backup: 'ao Dong', reason: '成熟路线、气候好、安全系数高' },
+  { situation: '出国又不想花太多钱', primary: 'qingmai', backup: 'balidao', reason: '清迈免签直飞2.5h，4000块' },
+  { situation: '纯躺平度假', primary: 'maerdaifu', backup: 'balidao', reason: '但注意：这两条互动性几乎为零' },
+  { situation: '拍照出片是第一优先级', primary: 'bingdao', backup: 'xinxilan', reason: 'Ins百万赞级别，冰岛风格跨度最大' },
+  { situation: '年假极度紧缺（≤2天）', primary: 'dunhuang', backup: 'qingdao', reason: '敦煌4天只请1天假！' },
+  { situation: '人文艺术爱好者', primary: 'yidalali', backup: 'shanxi', reason: '文艺复兴浓度天花板 vs 国内人文宝藏' },
+  { situation: '预算卡得很死', primary: 'qingmai', backup: 'guizhou', reason: '清迈4000/贵州3700/青岛4000' },
+];
+
+const warnings = [
+  { icon: '💰', title: '费用爆炸', desc: '远超其他路线1倍以上', routes: '冰岛3.78万 / 澳塔2.6万 / 澳东2.38万' },
+  { icon: '📅', title: '签证来不及', desc: '申根10-15工作日，从现在算刚好卡线', routes: '西班牙 / 意大利 / 冰岛' },
+  { icon: '📅', title: '澳洲个签不确定', desc: '旅行社明确说最少2周但不保证', routes: '澳东海岸 / 澳塔斯马尼亚' },
+  { icon: '🌧️', title: '天气踩雷', desc: '可能连续下雨或太热影响体验', routes: '福建(梅雨) / 版纳(湿热) / 清迈(30℃+)' },
+  { icon: '😰', title: '身体吃不消', desc: '体力差的同事可能会崩溃', routes: '冰岛 / 新疆(车程长)' },
+  { icon: '🛫', title: '航班折磨', desc: '去的时候累瘫，回来接着累', routes: '冰岛(两次转机) / 新西兰(上海转机)' },
+  { icon: '👥', title: '人数限制', desc: '超员就得分团或换方案', routes: '马尔代夫(≤20) / 贵州(≤20) / 版纳(≤20)' },
+  { icon: '🎯', title: '自由活动≠团建', desc: '没有统一安排=没有团建感', routes: '马尔代夫 / 巴厘岛 / 清迈 / 韩国' },
+  { icon: '⏰', title: '回来上不了班', desc: '所有9天线返程都是周一凌晨到', routes: '西班牙 / 意大利 / 冰岛 / 澳/新西兰' },
+];
+
+const rankCategories = [
+  { id: 'cost', label: '💰 性价比' },
+  { id: 'nature', label: '🏔️ 风景' },
+  { id: 'team', label: '🤝 团建' },
+  { id: 'culture', label: '🎨 人文' },
+  { id: 'convenience', label: '📦 便捷' },
+  { id: 'photo', label: '📸 出片' },
+];
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function getRoute(id) { return routes.find(r => r.id === id); }
+
+// 将10分制转换为五星制显示
+// score: 1-10的原始分，转换为0-5星
+function renderStars10to5(score) {
+  const val = score / 2; // 10分 → 5星
+  const full = Math.floor(val);
+  const half = val % 1 >= 0.25 && val % 1 < 0.75;
+  const empty = Math.max(0, 5 - full - (half ? 1 : 0));
+  return '★'.repeat(full) + (half ? '⯨' : '') + '☆'.repeat(empty);
+}
+
+// ═══════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════
+function renderFinalists() {
+  const container = document.getElementById('finalists');
+  const finalists = ['xibanya', 'xinjiang', 'dunhuang'];
+  finalists.forEach((id, i) => {
+    const r = getRoute(id);
+    const subtitles = ['最不会出错的选择', '共享震撼天然凝聚团队', '省心之王'];
+    container.innerHTML += `
+      <div class="finalist-card animate-in delay-${i+1}" onclick="openModal('${id}')">
+        <div class="rank-badge">${i+1}</div>
+        <div class="finalist-icon">${r.flag}</div>
+        <h3>${r.name}</h3>
+        <div class="finalist-subtitle">${subtitles[i]}</div>
+        <div class="finalist-tags">
+          ${r.tags.slice(0,3).map(t => `<span class="finalist-tag">${t}</span>`).join('')}
+        </div>
+        <div class="finalist-price">
+          ${r.priceNote ? r.priceNote + ' · ' : ''}<strong>¥${r.price.toLocaleString()}</strong>/人
+        </div>
+      </div>`;
+  });
+}
+
+function renderQuickMatch() {
+  const tbody = document.getElementById('quick-tbody');
+  tbody.innerHTML = quickMatch.map(row => {
+    const pri = getRoute(row.primary);
+    const bak = row.backup ? getRoute(row.backup) : null;
+    return `<tr>
+      <td class="situation">${row.situation}</td>
+      <td><span class="route-link" onclick="openModal('${row.primary}')">${pri.flag} ${pri.name}</span></td>
+      <td>${bak ? `<span class="route-link" onclick="openModal('${row.backup}')">${bak.flag} ${bak.name}</span>` : '—'}</td>
+      <td class="reason">${row.reason}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderWarnings() {
+  const grid = document.getElementById('warning-grid');
+  grid.innerHTML = warnings.map((w, i) => `
+    <div class="warning-card animate-in delay-${(i%6)+1}">
+      <div class="warning-icon">${w.icon}</div>
+      <div class="warning-content">
+        <h4>${w.title}</h4>
+        <p>${w.desc}</p>
+        <div class="w-routes">${w.routes}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderRankTabs() {
+  const tabs = document.getElementById('rank-tabs');
+  rankCategories.forEach((cat, i) => {
+    tabs.innerHTML += `<button class="rank-tab ${i===0?'active':''}" onclick="switchRank('${cat.id}',this)">${cat.label}</button>`;
+  });
+  renderRankGrid('cost');
+}
+
+function renderRankGrid(dim) {
+  const grid = document.getElementById('rank-grid');
+  const sorted = [...routes].sort((a,b) => b.score[dim] - a.score[dim]);
+  grid.innerHTML = sorted.map((r, i) => `
+    <div class="route-card" onclick="openModal('${r.id}')">
+      <div class="rc-header">
+        <span class="rc-name">${r.flag} ${r.name}</span>
+        <span class="rc-stars">${renderStars10to5(r.score[dim])} <em style="font-style:normal;font-size:11px;color:var(--text-muted);font-weight:600">${(r.score[dim]/2).toFixed(1)}</em></span>
+      </div>
+      <div class="rc-price"><strong>¥${r.price.toLocaleString()}</strong>/人 · ${r.days}</div>
+      <div class="rc-desc">${r.desc}</div>
+      <div class="rc-tags">${r.tags.slice(0,3).map(t=>`<span class="rc-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function switchRank(dim, btn) {
+  document.querySelectorAll('.rank-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderRankGrid(dim);
+}
+
+// ═══════════════════════════════════════════════
+// AI RECOMMENDATION
+// ═══════════════════════════════════════════════
+function doRecommend() {
+  const input = document.getElementById('search-input').value.trim();
+  if (!input) return;
+
+  const text = input.toLowerCase();
+  const scores = routes.map(r => {
+    let s = 0;
+    const notes = [];
+
+    // Budget
+    if (/预算.*?(\d+)[萬万]/.test(input) || input.includes('预算')) {
+      const budgetMatch = input.match(/(\d+)/);
+      if (budgetMatch) {
+        const budget = parseInt(budgetMatch[1]) * 10000;
+        if (r.price <= budget) { s += 3; notes.push('预算OK'); }
+        else { s -= 3; }
+      }
+    }
+    if (text.includes('便宜') || text.includes('省钱') || text.includes('低预算') || text.includes('经济')) {
+      if (r.price < 7000) { s += 4; notes.push('便宜'); }
+      if (r.price >= 20000) { s -= 3; }
+    }
+    if (text.includes('贵') || text.includes('壕') || text.includes('不差钱')) {
+      if (r.price >= 20000) { s += 2; notes.push('高端'); }
+    }
+
+    // Leave
+    if (text.includes('年假') || text.includes('假') || text.includes('忙')) {
+      if (text.includes('紧张') || text.includes('少') || text.includes('3天') || text.includes('2天') || text.includes('1天')) {
+        if (r.days.includes('4') || r.days.includes('5')) { s += 4; notes.push('天数短省假'); }
+        if (r.days.includes('8') || r.days.includes('9')) { s -= 4; }
+      }
+    }
+    if (text.includes('9天') || text.includes('长假') || text.includes('年假多')) {
+      if (r.days.includes('9') || r.days.includes('8')) { s += 2; notes.push('天数长可请'); }
+    }
+
+    // Fatigue
+    if (text.includes('累') || text.includes('辛苦') || text.includes('不想累') || text.includes('不累') || text.includes('轻松')) {
+      if (r.score.convenience >= 8) { s += 3; notes.push('省心不累'); }
+      if (r.score.convenience <= 3) { s -= 3; }
+    }
+    if (text.includes('躺') || text.includes('度假') || text.includes('放松') || text.includes('休息')) {
+      if (r.score.convenience >= 8) { s += 3; notes.push('度假适合'); }
+    }
+
+    // Nature
+    if (text.includes('风景') || text.includes('自然') || text.includes('美') || text.includes('好看')) {
+      s += r.score.nature;
+      notes.push('风景+' + r.score.nature);
+    }
+
+    // Culture
+    if (text.includes('人文') || text.includes('历史') || text.includes('文化') || text.includes('博物')) {
+      s += r.score.culture;
+      notes.push('人文+' + r.score.culture);
+    }
+
+    // Team
+    if (text.includes('团建') || text.includes('凝聚') || text.includes('互动') || text.includes('集体')) {
+      s += r.score.team * 2;
+      notes.push('团建+' + r.score.team);
+    }
+
+    // Photo
+    if (text.includes('拍照') || text.includes('出片') || text.includes('好看') || text.includes('ins')) {
+      s += r.score.photo * 2;
+      notes.push('出片+' + r.score.photo);
+    }
+
+    // First time abroad
+    if (text.includes('第一次出国') || text.includes('出国初') || text.includes('出国新手')) {
+      if (r.type === 'foreign' && r.score.convenience >= 6) { s += 3; notes.push('出国新手适合'); }
+    }
+
+    // Visa
+    if (text.includes('免签') || text.includes('签证') || text.includes('说走就走')) {
+      if (r.visa.includes('免签') || r.visa.includes('落地签')) { s += 3; notes.push('签证友好'); }
+    }
+
+    // Flight
+    if (text.includes('近') || text.includes('短') || text.includes('快') || text.includes('方便')) {
+      if (r.flight.includes('直飞') && parseInt(r.flightTime) < 5) { s += 3; notes.push('飞行短'); }
+    }
+
+    return { route: r, score: s, notes };
+  });
+
+  scores.sort((a,b) => b.score - a.score);
+  const top3 = scores.slice(0, 3);
+  const list = document.getElementById('ai-result-list');
+
+  if (top3[0].score === 0) {
+    list.innerHTML = `<p style="color:var(--text-secondary);font-size:14px;padding:8px 0;">没有找到精准匹配的路线，试试其他关键词？比如：预算1万、年假3天、不想太累</p>`;
+  } else {
+    list.innerHTML = top3.map((item, i) => {
+      const r = item.route;
+      return `<div class="ai-result-item">
+        <div class="ai-rank">${i+1}</div>
+        <div style="flex:1">
+          <div class="ai-route">${r.flag} ${r.name} <span style="font-size:13px;color:var(--text-secondary);font-weight:300">¥${r.price.toLocaleString()} · ${r.days}</span></div>
+          <div class="ai-reason">${r.recommendReason}</div>
+          <div class="ai-tags">
+            ${r.tags.map(t=>`<span class="ai-tag">${t}</span>`).join('')}
+            ${item.notes.slice(0,3).map(n=>`<span class="ai-tag ai-match-tag">${n}</span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  document.getElementById('ai-result').classList.add('show');
+  document.getElementById('ai-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal(id) {
+  const r = getRoute(id);
+  if (!r) return;
+
+  const m = document.getElementById('modal-content');
+  m.innerHTML = `
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <div class="modal-title">${r.flag} ${r.name} <span class="modal-days">${r.days}</span></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">核心信息</div>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="label">费用</div>
+            <div class="value red">¥${r.price.toLocaleString()}${r.priceNote ? ' ('+r.priceNote+')' : ''}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">飞行</div>
+            <div class="value">${r.flightTime}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">签证</div>
+            <div class="value">${r.visa}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">成团</div>
+            <div class="value">${r.teamSize}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">住宿</div>
+            <div class="value small">${r.hotel}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">季节</div>
+            <div class="value small">${r.season}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">一句话</div>
+        <div class="verdict-text">${r.desc}</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">推荐理由</div>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;font-weight:300">${r.recommendReason}</p>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">隐藏风险</div>
+        <div class="risk-tags">
+          ${r.risks.map(risk => `<span class="risk-tag ${risk.level}">${risk.label}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">优点 / 注意</div>
+        <div class="pros-cons">
+          <div class="pros-cons-col positive">
+            <h4>✅ 值得去</h4>
+            <ul>${r.pros.map(p => `<li>${p}</li>`).join('')}</ul>
+          </div>
+          <div class="pros-cons-col negative">
+            <h4>⚠️ 注意</h4>
+            <ul>${r.cons.map(c => `<li>${c}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">行程安排</div>
+        <div class="itinerary-list">
+          ${r.itinerary.map(item => `
+            <div class="itinerary-item">
+              <div class="day">${item.day}</div>
+              <div class="content">
+                <div class="title">${item.title}</div>
+                ${item.spot ? `<div class="spot">${item.spot}</div>` : ''}
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">亮点标签</div>
+        <div class="highlight-tags">
+          ${r.highlights.map(h => `<span class="highlight-tag">${h}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">决策结论</div>
+        <div class="decision-box">${r.verdict}</div>
+      </div>
+    </div>`;
+
+  document.getElementById('modal-overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderFinalists();
+  renderQuickMatch();
+  renderWarnings();
+  renderRankTabs();
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+});
+</script>
+</body>
+</html>
